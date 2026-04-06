@@ -10,7 +10,7 @@ public class Movimento : MonoBehaviour
     
     void Update()
     {
-
+        //Verificação
         Ray raio = MinhaCamera.ScreenPointToRay(Input.mousePosition);
         Debug.DrawLine(raio.origin, 
             raio.direction*distancia,
