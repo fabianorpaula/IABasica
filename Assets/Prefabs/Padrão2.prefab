@@ -148,7 +148,7 @@ MonoBehaviour:
   AlvoF: {fileID: 0}
   Agente: {fileID: 0}
   minhaAnimacao: {fileID: 377413374839329381}
-  perseguirHeroi: 0
+  perseguirHeroi: 1
 --- !u!1001 &9114469369572929144
 PrefabInstance:
   m_ObjectHideFlags: 0
