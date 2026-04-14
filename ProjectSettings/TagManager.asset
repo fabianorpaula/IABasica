@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Torre
+  - DanoInimigo
   layers:
   - Default
   - TransparentFX

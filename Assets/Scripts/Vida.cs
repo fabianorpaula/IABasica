@@ -4,16 +4,18 @@ public class Vida : MonoBehaviour
 {
 
     public int hp = 10;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private void OnTriggerEnter(Collider colisor)
     {
-        
+        if(colisor.gameObject.tag == "DanoInimigo")
+        {
+            hp--;
+            if(hp == 0)
+            {
+                Destroy(this.gameObject);
+            }
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }

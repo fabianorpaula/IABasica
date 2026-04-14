@@ -9,7 +9,7 @@ public class AgenteInimigo : MonoBehaviour
     public NavMeshAgent Agente;
     public Animator minhaAnimacao;
     public bool perseguirHeroi = false;
-    public GameObject MeuAtaque;
+    
 
     public void Start()
     {
@@ -55,14 +55,6 @@ public class AgenteInimigo : MonoBehaviour
 
     }
 
-    public void ChamarAtaque()
-    {
-        MeuAtaque.SetActive(true);
-    }
-
-    public void DesativarAtaque()
-    {
-        MeuAtaque.SetActive(false);
-    }
+   
 
 }
