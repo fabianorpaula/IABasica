@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,6 +9,7 @@ public class AgenteInimigo : MonoBehaviour
     public NavMeshAgent Agente;
     public Animator minhaAnimacao;
     public bool perseguirHeroi = false;
+    public GameObject MeuAtaque;
 
     public void Start()
     {
@@ -31,10 +33,36 @@ public class AgenteInimigo : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Agente.SetDestination(AlvoF.transform.position);
+        //Gatilho
+        float distancia = Vector3.Distance(transform.position,
+            AlvoF.transform.position);
 
-        minhaAnimacao.SetBool("Grounded", true);
-        minhaAnimacao.SetFloat("Speed", 1.0f);
+        if(distancia > 2)
+        {
+            Agente.SetDestination(AlvoF.transform.position);
+            Agente.speed = 30;
+            minhaAnimacao.SetBool("Grounded", true);
+            minhaAnimacao.SetFloat("Speed", 1.0f);
+        }
+        else
+        {
+            Agente.speed = 0;
+            minhaAnimacao.SetBool("Grounded", true);
+            minhaAnimacao.SetFloat("Speed", 0.0f);
+            minhaAnimacao.SetTrigger("Ataque");
+        }
+
+
+    }
+
+    public void ChamarAtaque()
+    {
+        MeuAtaque.SetActive(true);
+    }
+
+    public void DesativarAtaque()
+    {
+        MeuAtaque.SetActive(false);
     }
 
 }
