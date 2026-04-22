@@ -55,6 +55,15 @@ public class AgenteInimigo : MonoBehaviour
 
     }
 
-   
+    public int hp = 2;
+    private void OnTriggerEnter(Collider colisor)
+    {
+        if (colisor.gameObject.tag == "DanoHeroi")
+        {
+           Destroy(this.gameObject);
+        }
+    }
+
+
 
 }
